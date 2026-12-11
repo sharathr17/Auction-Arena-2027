@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0C10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Play Auction Arena 2027 | Live Auction &amp; T20 Match Simulator</title>
+  <meta name="description" content="Launch your Auction Arena 2027 session: sign in or play as guest, bid in the live auction, and simulate T20 matches ball-by-ball." />
+  <link rel="canonical" href="https://auctionarena2027.com/play" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/static/icon-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/premium.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="toast-container" class="fixed top-3 left-3 right-3 sm:left-auto sm:top-4 sm:right-4 z-50 flex flex-col gap-2 sm:max-w-sm pointer-events-none"></div>
+  <div id="global-loading" class="hidden fixed inset-0 z-40 bg-slate-950/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="panel stadium-loader-card p-6 w-full max-w-xs shadow-subtle text-center space-y-4" aria-busy="true" aria-label="Loading">
+      <div class="stadium-loader-orb mx-auto">
+        <div class="stadium-loader-ring"></div>
+        <svg viewBox="0 0 44 44" class="stadium-loader-ball" aria-hidden="true">
+          <defs>
+            <radialGradient id="loader-ball-grad" cx="35%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#ef4444"/>
+              <stop offset="60%" stop-color="#dc2626"/>
+              <stop offset="100%" stop-color="#7f1d1d"/>
+            </radialGradient>
+          </defs>
+          <circle cx="22" cy="22" r="16" fill="url(#loader-ball-grad)" stroke="#fecaca" stroke-width="1"/>
+          <path d="M12,11 Q22,22 12,33" fill="none" stroke="#fef2f2" stroke-width="1.6" stroke-dasharray="2.4 1.8" stroke-linecap="round"/>
+          <path d="M32,11 Q22,22 32,33" fill="none" stroke="#fef2f2" stroke-width="1.6" stroke-dasharray="2.4 1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="flex items-end justify-center gap-1.5 h-5" aria-hidden="true">
+        <span class="stump-bar" style="animation-delay: 0ms;"></span>
+        <span class="stump-bar" style="animation-delay: 140ms;"></span>
+        <span class="stump-bar" style="animation-delay: 280ms;"></span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="text-xs font-mono font-bold tracking-widest uppercase text-emerald-300">Syncing Match Center</div>
+        <div class="stadium-led-track">
+          <div class="stadium-led-runner"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="app-root" class="min-h-screen flex flex-col">
+    <div class="max-w-6xl mx-auto w-full px-3 sm:px-4 py-6 sm:py-8 space-y-5">
+      <div class="panel stadium-loader-card p-5 flex items-center gap-4">
+        <div class="stadium-loader-orb shrink-0" style="width: 48px; height: 48px;">
+          <div class="stadium-loader-ring"></div>
+          <svg viewBox="0 0 44 44" class="stadium-loader-ball" style="width: 30px; height: 30px;" aria-hidden="true">
+            <circle cx="22" cy="22" r="16" fill="#dc2626" stroke="#fecaca" stroke-width="1.2"/>
+            <path d="M12,11 Q22,22 12,33" fill="none" stroke="#fef2f2" stroke-width="1.7" stroke-dasharray="2.4 1.8" stroke-linecap="round"/>
+            <path d="M32,11 Q22,22 32,33" fill="none" stroke="#fef2f2" stroke-width="1.7" stroke-dasharray="2.4 1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="flex-1 space-y-2">
+          <div class="text-xs font-mono font-bold tracking-widest uppercase text-emerald-300">Entering Floodlit Stadium...</div>
+          <div class="stadium-led-track"><div class="stadium-led-runner"></div></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <div class="lg:col-span-7 skeleton-card space-y-4">
+          <div class="skeleton skeleton-line" style="width: 45%; height: 1.5rem;"></div>
+          <div class="skeleton skeleton-line w-full"></div>
+          <div class="skeleton" style="height: 11rem;"></div>
+        </div>
+        <div class="lg:col-span-5 skeleton-card space-y-4">
+          <div class="skeleton skeleton-line" style="width: 55%; height: 1.5rem;"></div>
+          <div class="skeleton" style="height: 5rem;"></div>
+          <div class="skeleton" style="height: 5rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
